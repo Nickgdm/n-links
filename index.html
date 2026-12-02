@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="Gere links de afiliados e monte ofertas prontas para compartilhar.">
+  <title>N-Link — Gerador de ofertas</title>
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="N-Link início"><span class="brand-mark">N</span><span>N-Link</span></a>
+      <div class="top-actions">
+        <span class="privacy-note"><span class="privacy-dot"></span> Seus dados ficam neste dispositivo</span>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Alternar tema" title="Alternar tema">☾</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">AMAZON ASSOCIATES · BRASIL</div>
+        <h1>Da página do produto <span>para a oferta.</span></h1>
+        <p>Cole o link da Amazon, adicione os dados do produto e gere uma publicação pronta para compartilhar.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading workspace-heading">
+          <div><span class="step-icon accent">↗</span><div><h2>Gerador de ofertas</h2><p>Primeiro, gere seu link de afiliado.</p></div></div>
+        </div>
+
+        <div class="panel main-panel">
+          <form id="single-form">
+            <label for="single-url">Link do produto na Amazon</label>
+            <div class="input-row">
+              <input id="single-url" type="url" placeholder="https://www.amazon.com.br/dp/..." autocomplete="url" required>
+              <button class="button button-primary" type="submit">Gerar link de afiliado <span>→</span></button>
+            </div>
+            <p class="helper">Aceita links de produtos da Amazon Brasil com ASIN identificável.</p>
+          </form>
+          <div id="single-result" class="result-area" aria-live="polite"></div>
+
+          <section id="offer-editor" class="offer-editor hidden" aria-labelledby="offer-heading">
+            <div class="section-heading editor-heading">
+              <div><span class="step-icon">✎</span><div><h2 id="offer-heading">Dados da oferta</h2><p>Preencha as informações que aparecerão na publicação.</p></div></div>
+            </div>
+            <form id="offer-form">
+              <div class="field-group">
+                <label for="product-name">Nome do produto <span class="required">*</span></label>
+                <input id="product-name" type="text" maxlength="180" placeholder="Ex.: Fone Bluetooth JBL" required>
+              </div>
+              <div class="field-group">
+                <label for="product-image">Imagem do produto</label>
+                <input id="product-image" class="file-input" type="file" accept="image/*">
+                <p class="helper">Selecione uma imagem do seu dispositivo. Ela será usada apenas na prévia desta oferta.</p>
+                <div id="image-preview-wrap" class="image-preview-wrap hidden">
+                  <img id="image-preview" alt="Prévia da imagem do produto">
+                  <button id="remove-image" class="text-button" type="button">Remover imagem</button>
+                </div>
+              </div>
+              <div class="price-grid">
+                <div class="field-group">
+                  <label for="old-price">Preço anterior</label>
+                  <input id="old-price" inputmode="decimal" placeholder="R$ 299,90">
+                  <p class="helper">Opcional. Só será exibido se for maior que o atual.</p>
+                </div>
+                <div class="field-group">
+                  <label for="current-price">Preço atual <span class="required">*</span></label>
+                  <input id="current-price" inputmode="decimal" placeholder="R$ 199,90" required>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="coupon">Cupom de desconto</label>
+                <input id="coupon" type="text" maxlength="80" placeholder="Ex.: CUPOM10 (opcional)">
+              </div>
+              <div class="field-group">
+                <label for="offer-details">Informações adicionais</label>
+                <textarea id="offer-details" rows="2" maxlength="500" placeholder="Ex.: Frete grátis para clientes Prime (opcional)"></textarea>
+              </div>
+              <button class="button button-primary generate-offer-button" type="submit">Montar oferta <span>→</span></button>
+            </form>
+          </section>
+
+          <section id="offer-output" class="offer-output hidden" aria-labelledby="output-heading">
+            <div class="section-heading editor-heading">
+              <div><span class="step-icon">✦</span><div><h2 id="output-heading">Oferta pronta</h2><p>Confira a prévia e escolha como compartilhar.</p></div></div>
+            </div>
+            <article class="offer-card">
+              <img id="offer-output-image" class="offer-product-image hidden" alt="Imagem do produto">
+              <div class="offer-product-info">
+                <h3 id="output-product-name"></h3>
+                <div id="output-prices" class="output-prices"></div>
+                <p id="output-coupon" class="output-coupon hidden"></p>
+              </div>
+              <div id="output-details" class="output-details hidden"></div>
+              <div class="offer-link-line"><strong>🛒 Compre aqui:</strong><a id="output-link" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+              <p class="offer-warning">⚠️ O preço e a disponibilidade podem mudar a qualquer momento.</p>
+              <p class="affiliate-disclosure">Como associado da Amazon, recebo por compras qualificadas.</p>
+              <p class="amazon-signoff">🩵 Amazon</p>
+            </article>
+            <div class="output-actions">
+              <button id="copy-offer" class="button button-primary" type="button">▣ Copiar oferta</button>
+              <button id="copy-affiliate" class="button button-secondary" type="button">↗ Copiar somente o link</button>
+              <button id="generate-qr" class="button button-secondary" type="button">▦ Gerar QR Code PNG</button>
+            </div>
+            <div id="qr-panel" class="qr-panel hidden" aria-live="polite">
+              <div><h3>QR Code do link de afiliado</h3><p class="helper">O código contém o link válido com sua tag de afiliado.</p></div>
+              <div id="qr-code" class="qr-code"></div>
+              <a id="download-qr" class="button button-primary download-button" download="n-link-oferta-qr.png" href="#">Baixar QR Code (.png)</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="batch-section">
+        <details class="batch-details">
+          <summary>Precisa converter vários links? <span>Conversão em lote</span></summary>
+          <div class="panel batch-panel">
+            <form id="batch-form">
+              <label for="batch-urls">Links de produtos <span class="label-muted">— um por linha</span></label>
+              <textarea id="batch-urls" rows="5" placeholder="https://www.amazon.com.br/dp/ASIN&#10;https://www.amazon.com.br/gp/product/ASIN"></textarea>
+              <div class="form-footer"><span class="helper">Os links incompatíveis serão identificados separadamente.</span><button class="button button-primary" type="submit">Converter lista <span>→</span></button></div>
+            </form>
+            <div id="batch-result" class="result-area" aria-live="polite"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="history-section">
+        <div class="section-heading history-heading">
+          <div><span class="step-icon">◷</span><div><h2>Histórico recente</h2><p>Links de afiliado gerados neste navegador.</p></div></div>
+          <button id="clear-history" class="text-button" type="button">Limpar histórico</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+    <footer><span>N-Link</span><span>Feito para simplificar sua rotina de afiliado.</span></footer>
+  </div>
+
+  <button id="settings-toggle" class="floating-settings" type="button" aria-label="Abrir configurações" title="Configurar tag de afiliado">⚙</button>
+  <div id="settings-modal" class="modal-backdrop hidden" role="presentation">
+    <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="dialog-heading"><div><h2 id="settings-title">Configurações</h2><p>Configure a tag fixa da sua conta Amazon Associates.</p></div><button id="settings-close" class="icon-button" type="button" aria-label="Fechar configurações">×</button></div>
+      <form id="tag-form">
+        <label for="tracking-id">Seu Tracking ID</label>
+        <input id="tracking-id" name="tracking-id" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="exemplo-20" aria-describedby="tag-help">
+        <p id="tag-help" class="helper">A tag é salva somente neste navegador e será usada em todos os links gerados.</p>
+        <div class="dialog-actions"><span id="settings-status" class="status-pill">Não configurado</span><button class="button button-primary" type="submit">Salvar tag</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
